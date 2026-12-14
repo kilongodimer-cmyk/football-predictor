@@ -782,6 +782,40 @@ em { font-style: italic; color: var(--gold-2); }
 .story-facts strong { display: block; font-family: var(--display); font-size: 1.7rem; }
 .story-facts span { font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted-ink); }
 
+/* ============================================================ pont typographique */
+
+.statement {
+  background: var(--ink-2);
+  color: var(--cream);
+  overflow: hidden;
+  padding-block: clamp(1.4rem, 4vh, 3rem);
+  border-block: 1px solid var(--line);
+}
+.statement-track {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  white-space: nowrap;
+  animation: marquee 52s linear infinite;
+  will-change: transform;
+}
+.statement-track span {
+  font-family: var(--display);
+  font-size: clamp(2.2rem, 6.5vw, 5.4rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.statement-track .is-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(230, 200, 148, 0.75);
+}
+.statement-track i {
+  font-style: normal;
+  font-size: clamp(0.8rem, 1.4vw, 1.1rem);
+  color: var(--gold);
+  opacity: 0.8;
+}
+
 /* ============================================================ catalogue */
 
 .catalog { background: var(--paper); color: var(--ink); padding-block: clamp(4rem, 10vh, 7rem); }

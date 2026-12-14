@@ -1085,6 +1085,17 @@ function initAnimations() {
     if (indexEl) indexEl.textContent = `${String(index + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
   }
 
+  // — histoire : léger glissement de la photo
+  const storyImg = $('[data-story-img]');
+  if (storyImg) {
+    gsap.fromTo(storyImg, { yPercent: -5, scale: 1.12 }, {
+      yPercent: 5,
+      scale: 1.12,
+      ease: 'none',
+      scrollTrigger: { trigger: '.story', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  }
+
   // — gaufres : zoom arrière au scroll
   const waffleImg = $('[data-waffle-img]');
   if (waffleImg) {
