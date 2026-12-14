@@ -11,7 +11,8 @@ pains artisanaux, donuts et shawarma.
 
 **Côté client**
 
-- Carte de 21 produits répartis en 4 familles : Pains, Donuts, Shawarma, Douceurs — filtrable sans rechargement.
+- Expérience immersive en 6 scènes (hero éditorial, pains en défilement horizontal, cakes, gaufres, gourmandises, finale) animées au scroll avec GSAP + ScrollTrigger.
+- Carte de 30 produits répartis en 6 familles : Pains, Cakes & gâteaux, Gaufres, Donuts, Shawarma & burgers, Douceurs — recherche instantanée, filtres et fiche produit.
 - Panier persistant (localStorage) avec quantités, sous-total et frais de livraison calculés en direct.
 - Commande sans compte : nom, téléphone, adresse si livraison, note pour le fournil.
 - **Code de commande** (`FB-XXXXX`) délivré à l'envoi, avec lien WhatsApp pré-rempli.
@@ -36,8 +37,9 @@ pains artisanaux, donuts et shawarma.
 | Déploiement | Vercel (statique + fonction serverless `api/`) |
 | Stockage | JSON sur fichier — ou Vercel KV / Upstash si configuré |
 | Front-end | HTML, CSS et JavaScript natifs (aucun framework) |
+| Animations | GSAP 3.12.5 + ScrollTrigger, auto-hébergés dans `public/vendor/` |
 | Polices | Fraunces & Plus Jakarta Sans, auto-hébergées (licence OFL) |
-| Images | Générées pour le projet, dans `public/assets/` |
+| Images | WebP 1600 / 800 px générés pour le projet, dans `public/assets/img/` |
 
 ## Démarrage
 
@@ -76,13 +78,18 @@ ADMIN_KEY="une-cle-solide" PORT=8080 npm start
 │   ├── products.json      # catalogue : catégories, produits, prix
 │   ├── shop.json          # infos boutique : horaires, téléphone, livraison
 │   └── orders.json        # commandes (créé à la volée, non versionné)
+├── scripts/
+│   ├── build-catalog.mjs  # instantané du catalogue pour l'hébergement statique
+│   └── build-pages.mjs    # dossier dist/ (GitHub Pages)
 └── public/
-    ├── index.html         # boutique (hero, carte, panier, suivi)
+    ├── index.html         # boutique : 6 scènes, carte, panier, suivi
     ├── styles.css         # design system + mise en page
-    ├── app.js             # panier, commande, suivi
+    ├── app.js             # catalogue, panier, commande, animations
     ├── admin.html         # espace équipe
     ├── admin.css / admin.js
-    ├── assets/            # photos + favicon
+    ├── assets/img/        # photos WebP (1600 et 800 px) + favicon
+    ├── vendor/            # GSAP + ScrollTrigger
+    ├── data/catalog.json  # catalogue figé (mode statique, généré)
     └── fonts/             # polices OFL auto-hébergées
 ```
 
@@ -136,6 +143,20 @@ restent acceptées par le serveur local.
 
 Les coordonnées livrées sont des valeurs d'exemple (`+243 97 000 0000`, avenue Kasavubu) : **remplacez-les par les vraies coordonnées de la boutique** avant la mise en ligne.
 
+## Version statique (GitHub Pages)
+
+GitHub Pages sert directement le dossier `public/` : pas de serveur, donc pas d'API.
+Le script de catalogue fige les données de `data/` dans `public/data/catalog.json` :
+
+```bash
+npm run build:catalog   # régénère public/data/catalog.json
+npm run build:pages     # catalogue + dossier dist/ (admin exclu)
+```
+
+Dans ce mode, `app.js` bascule automatiquement : la commande est envoyée par WhatsApp
+(message pré-rempli, produits et total inclus) et le suivi en ligne est remplacé par un
+renvoi vers WhatsApp. **Lancez `npm run build:catalog` après toute modification de prix.**
+
 ## Déploiement sur Vercel
 
 Le projet est prêt pour Vercel : le site statique sort de `public/`, l'API est servie par
@@ -184,3 +205,8 @@ La clé d'administration de cette instance est définie par la variable d'enviro
 
 Polices [Fraunces](https://fonts.google.com/specimen/Fraunces) et [Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans),
 distribuées sous SIL Open Font License (fichiers de licence dans `public/fonts/`).
+
+Animations : [GSAP](https://gsap.com/) 3.12.5 et ScrollTrigger, auto-hébergés (`public/vendor/`),
+conformément à la licence standard GSAP (usage gratuit hors produits concurrents).
+
+Visuels : images générées pour le projet, converties en WebP (qualité 74, métadonnées supprimées).

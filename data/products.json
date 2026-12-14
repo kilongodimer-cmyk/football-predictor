@@ -6,13 +6,23 @@
       "tagline": "Pétris la nuit, cuits au petit matin"
     },
     {
+      "id": "cakes",
+      "label": "Cakes & gâteaux",
+      "tagline": "Pour les anniversaires et les grandes occasions"
+    },
+    {
+      "id": "gaufres",
+      "label": "Gaufres",
+      "tagline": "Croustillantes dehors, fondantes dedans"
+    },
+    {
       "id": "donuts",
       "label": "Donuts",
       "tagline": "Moelleux, glacés et généreux"
     },
     {
       "id": "shawarma",
-      "label": "Shawarma",
+      "label": "Shawarma & burgers",
       "tagline": "Grillés à la commande"
     },
     {
@@ -28,9 +38,10 @@
       "name": "Baguette tradition",
       "description": "Façonnée à la main, croûte croustillante et mie aérée. Cuite toutes les deux heures.",
       "price": 1500,
-      "image": "assets/pains.jpg",
+      "image": "assets/img/pain-baguette",
       "badge": "Cuite du jour",
-      "popular": true
+      "popular": true,
+      "family": "Baguettes"
     },
     {
       "id": "pain-levain",
@@ -38,9 +49,10 @@
       "name": "Pain au levain · 500 g",
       "description": "Fermentation lente de 18 heures, grande signature du fournil. Une mie dense et parfumée.",
       "price": 3500,
-      "image": "assets/hero.jpg",
+      "image": "assets/img/pain-levain",
       "badge": "Signature",
-      "popular": true
+      "popular": true,
+      "family": "Pains traditionnels"
     },
     {
       "id": "pain-complet",
@@ -48,7 +60,8 @@
       "name": "Pain complet aux graines",
       "description": "Farine complète, lin, tournesol et sésame. Le préféré des petits-déjeuners.",
       "price": 3000,
-      "image": "assets/pains.jpg"
+      "image": "assets/img/pain-complet",
+      "family": "Pains spéciaux"
     },
     {
       "id": "pain-mie",
@@ -56,7 +69,8 @@
       "name": "Pain de mie moelleux",
       "description": "Tranches épaisses, mie douce sans croûte. Parfait pour les sandwichs des enfants.",
       "price": 4000,
-      "image": "assets/pains-2.jpg"
+      "image": "assets/img/pain-graines",
+      "family": "Pains spéciaux"
     },
     {
       "id": "pain-brioche",
@@ -64,8 +78,9 @@
       "name": "Brioche tressée",
       "description": "Beurre, œufs et un peu de miel. Dorée, fondante, à partager le dimanche.",
       "price": 3200,
-      "image": "assets/pains-2.jpg",
-      "badge": "Week-end"
+      "image": "assets/img/pain-lait",
+      "badge": "Week-end",
+      "family": "Pains au lait"
     },
     {
       "id": "petits-pains-graines",
@@ -73,7 +88,85 @@
       "name": "Petits pains aux graines",
       "description": "Six pièces individuelles, idéales pour le goûter ou le bureau.",
       "price": 2500,
-      "image": "assets/pains-2.jpg"
+      "image": "assets/img/pain-lait",
+      "family": "Pains au lait"
+    },
+    {
+      "id": "pains-au-lait-six",
+      "category": "pains",
+      "family": "Pains au lait",
+      "name": "Assortiment de pains au lait",
+      "description": "Six petits pains moelleux, dorés au lait entier. Le plateau du petit-déjeuner.",
+      "price": null,
+      "image": "assets/img/pain-lait",
+      "availability": "made_to_order",
+      "badge": "Sur commande"
+    },
+    {
+      "id": "cake-marbre",
+      "category": "cakes",
+      "name": "Cake marbré",
+      "description": "Vanille et chocolat noir, glaçage brillant. Se tranche comme un gâteau de famille.",
+      "price": null,
+      "image": "assets/img/cake-marbre",
+      "availability": "made_to_order",
+      "badge": "Signature"
+    },
+    {
+      "id": "gateau-anniversaire",
+      "category": "cakes",
+      "name": "Gâteau d'anniversaire",
+      "description": "Étages, crème au beurre et fruits frais. Personnalisé avec le prénom et l'âge.",
+      "price": null,
+      "image": "assets/img/cake-anniversaire",
+      "availability": "made_to_order",
+      "badge": "Sur mesure"
+    },
+    {
+      "id": "gateau-personnalise",
+      "category": "cakes",
+      "name": "Gâteau personnalisé",
+      "description": "Drips, fleurs séchées, feuille d'or : votre dessin, notre fournil.",
+      "price": null,
+      "image": "assets/img/cake-personnalise",
+      "availability": "made_to_order"
+    },
+    {
+      "id": "gateaux-individuels",
+      "category": "cakes",
+      "name": "Gâteaux individuels",
+      "description": "Tartelettes et petits entremets, à l'unité ou par plateau de douze.",
+      "price": null,
+      "image": "assets/img/patisserie-individuelle",
+      "availability": "made_to_order"
+    },
+    {
+      "id": "gaufre-bruxelles",
+      "category": "gaufres",
+      "name": "Gaufre de Bruxelles",
+      "description": "Pâte levée, alvéoles profondes, sucre glace.",
+      "price": null,
+      "image": "assets/img/gaufres",
+      "availability": "made_to_order",
+      "badge": "La classique"
+    },
+    {
+      "id": "gaufre-chocolat",
+      "category": "gaufres",
+      "name": "Gaufre chocolat",
+      "description": "Nappage chocolat noir fondu et éclats de cacao.",
+      "price": null,
+      "image": "assets/img/gaufres",
+      "availability": "made_to_order"
+    },
+    {
+      "id": "gaufre-fruits",
+      "category": "gaufres",
+      "name": "Gaufre fruits rouges",
+      "description": "Coulis de fruits rouges, framboises fraîches.",
+      "price": null,
+      "image": "assets/img/gaufres",
+      "availability": "made_to_order"
     },
     {
       "id": "donut-chocolat",
@@ -81,7 +174,7 @@
       "name": "Donut chocolat noir",
       "description": "Glaçage chocolat 70 %, éclats de cacao. Le grand classique de la maison.",
       "price": 1800,
-      "image": "assets/donuts.jpg",
+      "image": "assets/img/donuts",
       "popular": true
     },
     {
@@ -90,7 +183,7 @@
       "name": "Donut fraise vermicelles",
       "description": "Glaçage fraise brillant et vermicelles colorés. Le chouchou des enfants.",
       "price": 1800,
-      "image": "assets/donuts.jpg"
+      "image": "assets/img/donuts"
     },
     {
       "id": "donut-caramel",
@@ -98,7 +191,7 @@
       "name": "Donut caramel & pécan",
       "description": "Caramel beurre salé coulant, noix de pécan torréfiées.",
       "price": 2000,
-      "image": "assets/donuts.jpg"
+      "image": "assets/img/donuts"
     },
     {
       "id": "donut-vanille",
@@ -106,7 +199,7 @@
       "name": "Donut vanille glacé",
       "description": "Glaçage vanille de Madagascar, texture ultra moelleuse.",
       "price": 1700,
-      "image": "assets/donuts.jpg"
+      "image": "assets/img/donuts"
     },
     {
       "id": "box-donuts",
@@ -114,7 +207,7 @@
       "name": "Boîte de 6 donuts",
       "description": "Six donuts au choix dans une boîte kraft. Le cadeau qui fait plaisir.",
       "price": 9500,
-      "image": "assets/donuts-2.jpg",
+      "image": "assets/img/donuts-boite",
       "badge": "Best-seller",
       "popular": true
     },
@@ -124,7 +217,7 @@
       "name": "Shawarma poulet",
       "description": "Poulet mariné grillé, crudités, sauce à l'ail maison, pain tiède.",
       "price": 6500,
-      "image": "assets/shawarma.jpg",
+      "image": "assets/img/shawarma",
       "popular": true
     },
     {
@@ -133,7 +226,7 @@
       "name": "Shawarma bœuf épicé",
       "description": "Bœuf mariné aux épices du quartier, piment doux et oignons confits.",
       "price": 7500,
-      "image": "assets/shawarma.jpg"
+      "image": "assets/img/shawarma"
     },
     {
       "id": "shawarma-mixte",
@@ -141,7 +234,7 @@
       "name": "Shawarma mixte",
       "description": "Poulet et bœuf réunis, double sauce. Pour les grandes faims.",
       "price": 8000,
-      "image": "assets/shawarma.jpg"
+      "image": "assets/img/shawarma"
     },
     {
       "id": "shawarma-xxl",
@@ -149,7 +242,7 @@
       "name": "Shawarma XXL",
       "description": "Généreux, débordant, servi avec frites maison. À partager ou pas.",
       "price": 10000,
-      "image": "assets/shawarma.jpg",
+      "image": "assets/img/shawarma",
       "badge": "Généreux"
     },
     {
@@ -158,7 +251,17 @@
       "name": "Assiette shawarma & frites",
       "description": "Viande grillée, frites dorées, salade fraîche, pain et sauce blanche.",
       "price": 11000,
-      "image": "assets/shawarma-2.jpg"
+      "image": "assets/img/shawarma-assiette"
+    },
+    {
+      "id": "burger-fabriny",
+      "category": "shawarma",
+      "name": "Burger Fabriny",
+      "description": "Pain brioché du fournil, bœuf grillé, cheddar fondu, crudités et sauce maison.",
+      "price": null,
+      "image": "assets/img/burger",
+      "availability": "made_to_order",
+      "badge": "Nouveau"
     },
     {
       "id": "croissant-beurre",
@@ -166,7 +269,7 @@
       "name": "Croissant pur beurre",
       "description": "Feuilletage maison, 27 couches, doré au jaune d'œuf.",
       "price": 1800,
-      "image": "assets/patisserie.jpg",
+      "image": "assets/img/douceurs",
       "popular": true
     },
     {
@@ -175,7 +278,7 @@
       "name": "Pain au chocolat",
       "description": "Deux barres de chocolat noir dans un feuilletage croustillant.",
       "price": 2000,
-      "image": "assets/patisserie.jpg"
+      "image": "assets/img/douceurs"
     },
     {
       "id": "cookie",
@@ -183,7 +286,7 @@
       "name": "Cookie pépites de chocolat",
       "description": "Moelleux au centre, croustillant sur les bords. Sorti du four l'après-midi.",
       "price": 1500,
-      "image": "assets/patisserie.jpg"
+      "image": "assets/img/douceurs"
     },
     {
       "id": "cafe-arabica",
@@ -191,7 +294,7 @@
       "name": "Café arabica",
       "description": "Torréfaction locale, servi serré ou allongé, à emporter.",
       "price": 1200,
-      "image": "assets/patisserie.jpg"
+      "image": "assets/img/douceurs"
     },
     {
       "id": "jus-gingembre",
@@ -199,7 +302,7 @@
       "name": "Jus de gingembre frais",
       "description": "Pressé le matin, relevé juste comme il faut. 33 cl.",
       "price": 1500,
-      "image": "assets/patisserie.jpg"
+      "image": "assets/img/douceurs"
     }
   ]
 }

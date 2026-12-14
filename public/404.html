@@ -4,18 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Page introuvable · Fabriny Bakery</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta name="theme-color" content="#0E0B08" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .notfound {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      gap: 1.1rem;
+      background:
+        radial-gradient(90% 120% at 15% 0%, rgba(201, 162, 101, 0.16) 0%, transparent 55%),
+        var(--ink);
+      padding: 2rem var(--gutter);
+    }
+    .notfound h1 { font-size: clamp(2.4rem, 8vw, 5rem); }
+    .notfound p { color: var(--muted); max-width: 28rem; margin-inline: auto; }
+    .notfound .btn { justify-self: center; margin-top: 0.6rem; }
+    .notfound .kicker { justify-self: center; }
+  </style>
 </head>
 <body>
-  <main class="shell" style="min-height:100vh;display:grid;place-content:center;text-align:center;gap:1rem">
-    <p class="eyebrow" style="justify-content:center">Erreur 404</p>
+  <main class="notfound">
+    <p class="kicker">Erreur 404</p>
     <h1>Cette page est<br /><em>partie au four.</em></h1>
-    <p style="color:var(--muted);max-width:26rem;margin-inline:auto">
-      La page demandée n'existe pas ou a été déplacée. Retournez à la carte pour commander.
-    </p>
-    <div style="margin-top:0.75rem">
-      <a class="btn btn-primary" href="/">Retour à la boutique</a>
-    </div>
+    <p>La page demandée n’existe pas ou a été déplacée. Retournez à la carte pour commander.</p>
+    <a class="btn btn-gold" href="index.html">Retour à la boutique</a>
   </main>
 </body>
 </html>
