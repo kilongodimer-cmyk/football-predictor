@@ -26,6 +26,7 @@ const [catalog, shop] = await Promise.all([
   readFile(path.join(dataDir, 'shop.json'), 'utf8').then(JSON.parse)
 ]);
 
+await writeFile(path.join(dist, '.nojekyll'), '', 'utf8');
 await mkdir(path.join(dist, 'data'), { recursive: true });
 await writeFile(
   path.join(dist, 'data', 'catalog.json'),
