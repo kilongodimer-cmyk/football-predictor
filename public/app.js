@@ -250,7 +250,7 @@ function cardTemplate(product) {
     <article class="card">
       <div class="card-media">
         ${badge}
-        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" width="700" height="470" />
+        <img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" loading="lazy" decoding="async" width="1200" height="655" />
       </div>
       <div class="card-body">
         <h3>${escapeHtml(product.name)}</h3>
