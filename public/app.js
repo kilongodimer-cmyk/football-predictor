@@ -437,7 +437,9 @@ function renderCart() {
 
   if (empty) empty.hidden = lines.length > 0;
   if (list) list.hidden = lines.length === 0;
-  if (foot) foot.hidden = lines.length === 0;
+  const cartView = $('[data-cart-view]');
+  const inCartView = !cartView || !cartView.hidden;
+  if (foot) foot.hidden = !inCartView || lines.length === 0;
 
   const setText = (sel, value) => { const el = $(sel); if (el) el.textContent = value; };
   setText('[data-total-subtotal]', money(subtotal));
@@ -544,35 +546,39 @@ function closeCart() {
   document.body.classList.remove('is-locked');
 }
 
+/** Bascule entre les trois vues du tiroir : panier, formulaire, confirmation. */
+function setDrawerView(view) {
+  const cartView = $('[data-cart-view]');
+  const form = $('[data-checkout]');
+  const success = $('[data-success]');
+  const foot = $('[data-cart-foot]');
+  const title = $('[data-drawer-title]');
+
+  if (cartView) cartView.hidden = view !== 'cart';
+  if (form) form.hidden = view !== 'checkout';
+  if (success) success.hidden = view !== 'success';
+  if (foot) foot.hidden = view !== 'cart' || cartCount() === 0;
+  if (title) {
+    title.textContent = view === 'cart' ? 'Votre panier' : view === 'checkout' ? 'Votre commande' : 'Commande envoyée';
+  }
+
+  const drawer = $('[data-cart-drawer]');
+  if (drawer) drawer.scrollTop = 0;
+}
+
 function showCheckout() {
   const { lines } = totals();
   if (!lines.length) {
     toast('Votre panier est vide.');
     return;
   }
-  const view = $('[data-cart-view]');
-  const form = $('[data-checkout]');
-  const success = $('[data-success]');
-  if (view) view.hidden = true;
-  if (success) success.hidden = true;
-  if (form) form.hidden = false;
-  const title = $('[data-drawer-title]');
-  if (title) title.textContent = 'Votre commande';
-  const drawer = $('[data-cart-drawer]');
-  if (drawer) drawer.scrollTop = 0;
+  setDrawerView('checkout');
   const nameInput = $('#order-name');
   if (nameInput) nameInput.focus({ preventScroll: true });
 }
 
 function backToCart() {
-  const view = $('[data-cart-view]');
-  const form = $('[data-checkout]');
-  const success = $('[data-success]');
-  if (form) form.hidden = true;
-  if (success) success.hidden = true;
-  if (view) view.hidden = false;
-  const title = $('[data-drawer-title]');
-  if (title) title.textContent = 'Votre panier';
+  setDrawerView('cart');
 }
 
 /* ------------------------------------------------------------ commande */
@@ -708,18 +714,8 @@ function finishOrder(order, whatsappUrl, mode) {
   persistCart();
   renderCart();
 
-  const view = $('[data-cart-view]');
-  const form = $('[data-checkout]');
+  setDrawerView('success');
   const success = $('[data-success]');
-  const foot = $('[data-cart-foot]');
-  if (view) view.hidden = true;
-  if (form) form.hidden = true;
-  if (foot) foot.hidden = true;
-  if (success) success.hidden = false;
-
-  const title = $('[data-drawer-title]');
-  if (title) title.textContent = 'Commande envoyée';
-
   const heading = success?.querySelector('h3');
   const lead = $('[data-success-lead]');
   const codeBox = $('[data-success-code-box]');
@@ -894,8 +890,6 @@ function bindEvents() {
     if (target.closest('[data-new-order]')) {
       event.preventDefault();
       backToCart();
-      const foot = $('[data-cart-foot]');
-      if (foot) foot.hidden = cartCount() === 0;
       closeCart();
       return;
     }
