@@ -14,7 +14,8 @@ const state = {
   mode: 'retrait',
   cart: [],
   lastOrder: null,
-  submitting: false
+  submitting: false,
+  backend: 'api' // 'api' = serveur connecté, 'static' = hébergement statique
 };
 
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -524,6 +525,16 @@ async function submitOrder() {
     button.textContent = 'Envoi en cours…';
   }
 
+  if (state.backend === 'static') {
+    submitOrderViaWhatsapp({ name, phone, address, note });
+    state.submitting = false;
+    if (button) {
+      button.disabled = false;
+      button.innerHTML = original;
+    }
+    return;
+  }
+
   try {
     const response = await fetch('/api/orders', {
       method: 'POST',
@@ -561,6 +572,79 @@ async function submitOrder() {
       button.innerHTML = original;
     }
   }
+}
+
+/**
+ * Mode statique : la commande part par WhatsApp (aucun serveur requis).
+ */
+function submitOrderViaWhatsapp({ name, phone, address, note }) {
+  const order = {
+    code: null,
+    mode: state.mode,
+    customer: { name, phone },
+    address,
+    note,
+    total: totals().total,
+    eta: (state.shop && state.shop.prepMinutes) || 20,
+    items: state.cart.map((line) => ({
+      name: line.product.name,
+      qty: line.qty,
+      price: line.product.price
+    }))
+  };
+
+  const url = whatsappOrderLink(order);
+  window.open(url, '_blank', 'noopener');
+
+  state.cart = [];
+  persistCart();
+  renderCart();
+  renderStaticSuccess(order, url);
+  toast('Commande préparée : envoyez le message WhatsApp pour confirmer.');
+}
+
+function renderStaticSuccess(order, url) {
+  const drawer = $('#cart-drawer');
+  const view = $('[data-cart-view]');
+  const foot = $('[data-cart-foot]');
+  const success = $('[data-success]');
+  if (!success || !view || !foot) return;
+
+  view.hidden = true;
+  foot.hidden = true;
+  success.hidden = false;
+  if (drawer) drawer.scrollTop = 0;
+
+  const heading = success.querySelector('h3');
+  const intro = success.querySelector('p');
+  if (heading) heading.textContent = 'Dernière étape : WhatsApp';
+  if (intro) {
+    intro.textContent =
+      'Votre commande est rédigée. Envoyez le message WhatsApp qui vient de s’ouvrir : nous confirmons la préparation dans les minutes qui suivent.';
+  }
+
+  const codeBox = success.querySelector('.success-code');
+  if (codeBox) codeBox.hidden = true;
+
+  const meta = $('[data-success-meta]');
+  if (meta) {
+    meta.textContent =
+      (order.mode === 'livraison'
+        ? 'Livraison dans le quartier'
+        : 'Retrait au comptoir') + ` · Total ${money(order.total)} — paiement à la récupération.`;
+  }
+
+  const track = $('[data-success-track]');
+  if (track) track.hidden = true;
+
+  const wa = $('[data-success-whatsapp]');
+  if (wa) {
+    wa.href = url;
+    wa.textContent = 'Rouvrir WhatsApp';
+  }
+
+  const title = $('[data-drawer-title]');
+  if (title) title.textContent = 'Commande prête';
 }
 
 function renderSuccess(order) {
@@ -881,6 +965,85 @@ function bindEvents() {
   });
 }
 
+/**
+ * Charge la carte : serveur connecté (local ou Vercel) en priorité,
+ * sinon catalogue embarqué — c'est le cas de l'hébergement statique
+ * (GitHub Pages), où les commandes passent par WhatsApp.
+ */
+async function loadCatalog() {
+  try {
+    const [configRes, productsRes] = await Promise.all([
+      fetch('/api/config'),
+      fetch('/api/products')
+    ]);
+    if (configRes.ok && productsRes.ok) {
+      const config = await configRes.json();
+      const catalog = await productsRes.json();
+      return {
+        backend: 'api',
+        shop: config.shop || {},
+        categories: config.categories || catalog.categories || [],
+        products: catalog.products || []
+      };
+    }
+  } catch {
+    /* pas d'API : hébergement statique */
+  }
+
+  const response = await fetch(new URL('data/catalog.json', document.baseURI).href);
+  if (!response.ok) throw new Error('catalog indisponible');
+  const catalog = await response.json();
+  return {
+    backend: 'static',
+    shop: catalog.shop || {},
+    categories: catalog.categories || [],
+    products: catalog.products || []
+  };
+}
+
+/** Sans serveur, le suivi par code n'existe pas : on renvoie vers WhatsApp. */
+function adaptStaticMode() {
+  const form = $('[data-track-form]');
+  const note = $('[data-track-form]')?.closest('div')?.querySelector('.section-note');
+  if (form) form.hidden = true;
+  if (note) {
+    note.textContent =
+      'Le suivi en ligne est disponible sur la version connectée du site. Ici, votre commande part sur WhatsApp : envoyez-nous votre nom et nous vous répondons avec l’avancement.';
+  }
+
+  // Sans serveur, il n'y a pas d'espace équipe sur cet hébergement.
+  const adminLink = document.querySelector('a[href$="admin.html"]');
+  if (adminLink) adminLink.hidden = true;
+
+  const cta = document.createElement('a');
+  cta.className = 'btn btn-primary';
+  cta.target = '_blank';
+  cta.rel = 'noopener';
+  cta.textContent = 'Nous écrire sur WhatsApp';
+  cta.href = `https://wa.me/${digits((state.shop && state.shop.whatsapp) || '')}`;
+  form?.parentNode?.insertBefore(cta, form);
+}
+
+/** Compose le message WhatsApp d'une commande (mode statique). */
+function whatsappOrderLink(order) {
+  const lines = order.items.map((item) => `• ${item.qty} × ${item.name} — ${money(item.price * item.qty)}`);
+  const text = [
+    'Bonjour Fabriny Bakery ! Je souhaite commander :',
+    ...lines,
+    '',
+    `Total : ${money(order.total)}`,
+    `Mode : ${order.mode === 'livraison' ? 'livraison dans le quartier' : 'retrait au comptoir'}`,
+    order.address ? `Adresse : ${order.address}` : '',
+    `Nom : ${order.customer.name}`,
+    `Téléphone : ${order.customer.phone}`,
+    order.note ? `Note : ${order.note}` : ''
+  ]
+    .filter((line) => line !== '')
+    .join('\n');
+
+  return `https://wa.me/${digits((state.shop && state.shop.whatsapp) || '')}?text=${encodeURIComponent(text)}`;
+}
+
 async function init() {
   state.cart = loadStored(CART_KEY, []).filter(
     (line) => line && typeof line.id === 'string' && Number.isInteger(line.qty) && line.qty > 0
@@ -894,16 +1057,12 @@ async function init() {
   setupReveals();
 
   try {
-    const [configRes, productsRes] = await Promise.all([
-      fetch('/api/config'),
-      fetch('/api/products')
-    ]);
-    const config = await configRes.json();
-    const catalog = await productsRes.json();
+    const data = await loadCatalog();
 
-    state.shop = config.shop || {};
-    state.categories = config.categories || catalog.categories || [];
-    state.products = catalog.products || [];
+    state.backend = data.backend;
+    state.shop = data.shop;
+    state.categories = data.categories;
+    state.products = data.products;
 
     renderShop();
     renderHours();
@@ -911,6 +1070,8 @@ async function init() {
     renderFilters();
     renderMenu();
     renderCart();
+
+    if (state.backend === 'static') adaptStaticMode();
 
     if (state.lastOrder?.code) {
       const codeInput = $('#track-code');
