@@ -37,6 +37,18 @@
     {
       "source": "/favicon.ico",
       "destination": "/assets/favicon.svg"
+    },
+    {
+      "source": "/menu",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/commander",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/suivi",
+      "destination": "/index.html"
     }
   ],
   "functions": {
